@@ -30,6 +30,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     siteName: "VORTEX GAMING",
+    images: [
+      {
+        url: "/img/hero-arena.webp",
+        width: 1344,
+        height: 768,
+        alt: "VORTEX GAMING — استودیو و فروشگاه بازی",
+      },
+    ],
   },
   twitter: { card: "summary_large_image" },
 };
