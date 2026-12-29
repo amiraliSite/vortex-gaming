@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://amiraliste.github.io/vortex-gaming"),
+  metadataBase: new URL("https://amiralisite.github.io/vortex-gaming"),
   title: {
     default: "VORTEX GAMING | استودیو و فروشگاه بازی‌های ایرانی",
     template: "%s | VORTEX GAMING",

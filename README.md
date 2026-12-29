@@ -14,14 +14,14 @@
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1fe584?style=for-the-badge)](https://amiraliste.github.io/vortex-gaming/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1fe584?style=for-the-badge)](https://amiralisite.github.io/vortex-gaming/)
 [![Next.js](https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_4-38BDF8?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-a06bff?style=flat-square)](LICENSE)
-[![Deploy](https://img.shields.io/badge/Hosted_on-GitHub_Pages-2088FF?style=flat-square&logo=githubpages&logoColor=white)](https://amiraliste.github.io/vortex-gaming/)
+[![Deploy](https://img.shields.io/badge/Hosted_on-GitHub_Pages-2088FF?style=flat-square&logo=githubpages&logoColor=white)](https://amiralisite.github.io/vortex-gaming/)
 [![Made in Tehran](https://img.shields.io/badge/Made_in-Tehran-ff4d6d?style=flat-square)](#)
 [![Author](https://img.shields.io/badge/Author-Amir_Ali_Mohammadi-ff9f2e?style=flat-square)](#%D9%86%D9%88%DB%8C%D8%B3%D9%86%D8%AF%D9%87)
 
@@ -138,7 +138,7 @@ vortex-gaming/
 NEXT_PUBLIC_BASE_PATH=/vortex-gaming npm run build
 ```
 
-4. آدرس نهایی: **https://amiraliste.github.io/vortex-gaming/**
+4. آدرس نهایی: **https://amiralisite.github.io/vortex-gaming/**
 
 **ارتقا به استقرار خودکار:** اگر می‌خواهی هر push روی `main` به‌صورت خودکار منتشر شود، فایل `docs/github-actions/deploy.yml.example` را به `.github/workflows/deploy.yml` منتقل کن و در تنظیمات Pages گزینهٔ Source را روی **GitHub Actions** بگذار.
 
