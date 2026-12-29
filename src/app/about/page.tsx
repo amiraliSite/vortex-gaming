@@ -82,18 +82,24 @@ export default function AboutPage() {
           alt="استودیوی ورتکس"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-bg/85 via-bg/60 to-bg" />
-        <div className="wrap relative z-10 pt-36 pb-20 px-5 text-center">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, var(--hero-scrim-top), var(--hero-scrim-mid), var(--hero-scrim-bottom))",
+          }}
+        />
+        <div className="wrap relative z-10 pt-32 pb-16 px-4 sm:px-5 md:pt-36 md:pb-20 text-center">
           <Reveal>
-            <div className="chip chip-acc mx-auto !text-xs">
+            <div className="chip chip-acc mx-auto text-xs!">
               <IconGamepad size={13} /> از تهران، برای دنیا
             </div>
-            <h1 className="mt-6 text-4xl md:text-6xl font-extrabold leading-tight">
+            <h1 className="mt-5 md:mt-6 text-[2.1rem] sm:text-4xl md:text-6xl font-extrabold leading-[1.25]">
               ما <span className="grad-text">بازی</span> می‌سازیم،
               <br />
               نه فقط کد
             </h1>
-            <p className="mt-6 text-dim max-w-2xl mx-auto leading-9 md:text-lg">
+            <p className="mt-5 md:mt-6 text-dim max-w-2xl mx-auto text-sm md:text-lg leading-8 md:leading-9">
               ورتکس گیمینگ خانهٔ تیمی از بازی‌سازان، هنرمندها و رؤیاباف‌های
               ایرانی است که ۹ عنوان بزرگ برای کنسول و PC ساخته‌اند — و این فقط
               شروع ماجراست.
@@ -104,7 +110,7 @@ export default function AboutPage() {
 
       {/* story */}
       <section className="section">
-        <div className="wrap grid lg:grid-cols-2 gap-12 items-center px-5">
+        <div className="wrap grid lg:grid-cols-2 gap-10 lg:gap-12 items-center px-4 sm:px-5">
           <div>
             <SectionTitle
               kicker="داستان ما"
@@ -177,8 +183,8 @@ export default function AboutPage() {
       </section>
 
       {/* timeline */}
-      <section id="timeline" className="section !pt-4 border-y border-line bg-bg2/50">
-        <div className="wrap px-5">
+      <section id="timeline" className="section pt-4! border-y border-line bg-bg2/50">
+        <div className="wrap px-4 sm:px-5">
           <SectionTitle
             kicker="مسیر ما"
             title="۷ سال، هزاران Level Up"
@@ -224,7 +230,7 @@ export default function AboutPage() {
 
       {/* values */}
       <section id="values" className="section">
-        <div className="wrap px-5">
+        <div className="wrap px-4 sm:px-5">
           <SectionTitle
             kicker="ارزش‌ها"
             title="چهار چیزی که هرگز عوض نمی‌شود"
@@ -247,7 +253,7 @@ export default function AboutPage() {
       </section>
 
       {/* stats */}
-      <section className="section !py-16 border-y border-line bg-bg2/60">
+      <section className="section py-16! border-y border-line bg-bg2/60">
         <div className="wrap grid grid-cols-2 lg:grid-cols-4 gap-10">
           <Reveal>
             <StatCounter to={85} label="نفر تیم توسعه" />
@@ -266,9 +272,9 @@ export default function AboutPage() {
 
       {/* cta */}
       <section className="section">
-        <div className="wrap px-5">
+        <div className="wrap px-4 sm:px-5">
           <Reveal>
-            <div className="relative overflow-hidden rounded-[2rem] border border-line p-10 md:p-14 text-center">
+            <div className="relative overflow-hidden rounded-[2rem] border border-line p-7 md:p-14 text-center">
               <div className="absolute inset-0 bg-gradient-to-br from-acc/15 via-transparent to-acc/10" />
               <div className="relative">
                 <IconShield size={40} className="text-acc mx-auto" />

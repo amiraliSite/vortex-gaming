@@ -57,6 +57,9 @@ html[data-theme="dark"] {
   --glass: rgba(10, 12, 22, 0.72);
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
   --hero-ink: #ffffff;
+  --hero-scrim-top: rgba(6, 7, 13, 0.82);
+  --hero-scrim-mid: rgba(6, 7, 13, 0.5);
+  --hero-scrim-bottom: rgba(6, 7, 13, 0.97);
 }
 html[data-theme="light"] {
   --bg: #f3f5fb;
@@ -69,6 +72,10 @@ html[data-theme="light"] {
   --glass: rgba(255, 255, 255, 0.78);
   --shadow: 0 18px 44px rgba(30, 40, 90, 0.14);
   --hero-ink: #ffffff;
+  /* stronger wash in light mode so dark text stays readable over photos */
+  --hero-scrim-top: rgba(243, 245, 251, 0.94);
+  --hero-scrim-mid: rgba(243, 245, 251, 0.88);
+  --hero-scrim-bottom: rgba(243, 245, 251, 0.99);
 }
 
 html[data-accent="green"] {
@@ -116,9 +123,13 @@ html[data-accent="amber"] {
 /* ---------- Base ---------- */
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 body {
   background: var(--bg);
@@ -148,12 +159,39 @@ img {
   max-width: 100%;
 }
 
+@layer components {
 .font-en {
   font-family: var(--font-en);
   letter-spacing: 0.04em;
 }
+}
 
-/* ---------- Utility system ---------- */
+/* hide scrollbar for horizontal scroll rows (mobile filters) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* iOS safe-area helper */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* minimum touch target for icon buttons on phones */
+@media (hover: none) and (pointer: coarse) {
+  .btn-acc,
+  .btn-ghost {
+    min-height: 48px;
+  }
+}
+
+/* ---------- Utility system ----------
+   NOTE: lives in @layer components so plain Tailwind utilities
+   (like `hidden` on responsive links) can override these. ---------- */
+@layer components {
 .glass {
   background: var(--glass);
   backdrop-filter: blur(18px);
@@ -166,6 +204,16 @@ img {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+/* darker gradient in light mode for readability on pale background */
+html[data-theme="light"] .grad-text {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--acc) 62%, #171b34) 0%,
+    color-mix(in srgb, var(--acc2) 48%, #171b34) 70%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .btn-acc {
@@ -251,7 +299,12 @@ img {
 }
 
 .section {
-  padding: clamp(4rem, 8vw, 7rem) 1.25rem;
+  padding: clamp(3.5rem, 8vw, 7rem) 1rem;
+}
+@media (min-width: 640px) {
+  .section {
+    padding-inline: 1.25rem;
+  }
 }
 .wrap {
   max-width: 76rem;
@@ -263,6 +316,7 @@ img {
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--acc) 55%, transparent), transparent);
 }
 
+}
 /* ---------- Animations ---------- */
 @keyframes floaty {
   0%, 100% { transform: translateY(0); }
@@ -391,6 +445,7 @@ img {
 }
 
 /* input base */
+@layer components {
 .field {
   width: 100%;
   padding: 0.85rem 1rem;
@@ -409,4 +464,5 @@ img {
   outline: none;
   border-color: color-mix(in srgb, var(--acc) 65%, transparent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 14%, transparent);
+}
 }

@@ -28,7 +28,7 @@ export function ProductView({ slug }: { slug: string }) {
   const off = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
   return (
-    <div className="wrap pt-24 md:pt-28 pb-8 px-5">
+    <div className="wrap pt-24 md:pt-28 pb-28 lg:pb-8 px-4 sm:px-5">
       {/* breadcrumb */}
       <nav className="flex items-center gap-1.5 text-xs text-dim flex-wrap">
         <Link href="/" className="hover:text-acc transition-colors">
@@ -42,7 +42,7 @@ export function ProductView({ slug }: { slug: string }) {
         <span className="text-ink font-semibold">{p.titleFa}</span>
       </nav>
 
-      <div className="mt-7 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-12">
+      <div className="mt-5 md:mt-7 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-12">
         {/* cover */}
         <div className="relative">
           <div className="lg:sticky lg:top-24">
@@ -57,7 +57,7 @@ export function ProductView({ slug }: { slug: string }) {
               <img
                 src={img(p.cover)}
                 alt={p.titleFa}
-                className="w-full object-cover"
+                className="w-full object-cover aspect-[4/3] sm:aspect-[3/4]"
               />
               {off > 0 && (
                 <span className="absolute top-4 start-4 px-3 py-1.5 rounded-xl bg-red-500 text-white text-xs font-extrabold shadow-xl">
@@ -160,7 +160,7 @@ export function ProductView({ slug }: { slug: string }) {
                   if (!inCart) add(p.slug);
                   setOpen(true);
                 }}
-                className="btn-ghost !py-3"
+                className="btn-ghost py-3!"
               >
                 <IconBag size={18} />
                 {inCart ? "در سبد خریدت هست" : "افزودن به سبد"}
@@ -170,14 +170,14 @@ export function ProductView({ slug }: { slug: string }) {
                   if (!inCart) add(p.slug);
                   router.push("/checkout");
                 }}
-                className="btn-acc !py-3"
+                className="btn-acc py-3!"
               >
                 <IconZap size={18} /> خرید سریع
               </button>
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between text-sm">
+          <div className="mt-5 flex items-center gap-2 text-xs">
             <Link
               href="/store"
               className="flex items-center gap-1.5 text-dim hover:text-acc transition-colors"
@@ -185,6 +185,38 @@ export function ProductView({ slug }: { slug: string }) {
               <IconArrowLeft size={16} /> بازگشت به فروشگاه
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* sticky mobile buy bar */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-bg2/97 backdrop-blur-md border-t border-line shadow-[0_-10px_30px_rgba(0,0,0,0.35)] px-4 pt-3 pb-safe">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="text-[0.65rem] text-dim truncate">{p.titleFa}</div>
+            <div className="font-extrabold text-lg leading-tight">
+              {toFa(p.price)}{" "}
+              <span className="text-dim text-[0.65rem] font-medium">تومان</span>
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              if (!inCart) add(p.slug);
+              setOpen(true);
+            }}
+            aria-label="افزودن به سبد"
+            className="btn-ghost p-3! shrink-0"
+          >
+            <IconBag size={19} />
+          </button>
+          <button
+            onClick={() => {
+              if (!inCart) add(p.slug);
+              router.push("/checkout");
+            }}
+            className="btn-acc py-3! px-5! shrink-0"
+          >
+            <IconZap size={18} /> خرید سریع
+          </button>
         </div>
       </div>
     </div>

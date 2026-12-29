@@ -93,7 +93,7 @@ export function CheckoutClient() {
           <div className="mt-4 font-en font-extrabold text-2xl tracking-[0.2em] text-acc">
             {done}
           </div>
-          <div className="mt-6 chip chip-acc mx-auto !text-xs">
+          <div className="mt-6 chip chip-acc mx-auto text-xs!">
             <IconBag size={13} /> رسید خرید به حساب کاربری‌ات ارسال شد
           </div>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
@@ -131,7 +131,7 @@ export function CheckoutClient() {
   }
 
   return (
-    <div className="wrap pt-28 pb-20 px-5">
+    <div className="wrap pt-24 md:pt-28 pb-20 px-4 sm:px-5">
       <div className="flex items-center gap-3">
         <span className="h-px w-8 bg-acc" />
         <span className="text-acc text-sm font-bold">پرداخت امن</span>
@@ -175,7 +175,7 @@ export function CheckoutClient() {
                       <button
                         onClick={() => setQty(it.slug, it.qty + 1)}
                         aria-label="افزایش"
-                        className="w-7 h-7 grid place-items-center text-dim hover:text-acc"
+                        className="w-8 h-8 grid place-items-center text-dim hover:text-acc"
                       >
                         +
                       </button>
@@ -185,7 +185,7 @@ export function CheckoutClient() {
                       <button
                         onClick={() => setQty(it.slug, it.qty - 1)}
                         aria-label="کاهش"
-                        className="w-7 h-7 grid place-items-center text-dim hover:text-acc"
+                        className="w-8 h-8 grid place-items-center text-dim hover:text-acc"
                       >
                         −
                       </button>
@@ -246,12 +246,12 @@ export function CheckoutClient() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="کد تخفیف داری؟"
-                className="field !py-2.5 text-sm"
+                className="field py-2.5! text-sm"
                 dir="ltr"
               />
               <button
                 onClick={() => setApplied(code.trim().toUpperCase() === "VORTEX10")}
-                className="btn-ghost !py-2.5 !px-4 text-sm shrink-0"
+                className="btn-ghost py-2.5! px-4! text-sm shrink-0"
               >
                 اعمال
               </button>
@@ -309,7 +309,7 @@ export function CheckoutClient() {
                 }, 1600);
               }}
               disabled={paying}
-              className="btn-acc w-full mt-6 !py-4 text-base"
+              className="btn-acc w-full mt-6 py-4! text-base"
             >
               {paying ? (
                 <>

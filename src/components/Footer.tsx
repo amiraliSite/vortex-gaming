@@ -65,7 +65,7 @@ export function Footer() {
                   href="#"
                   aria-label={s.label}
                   onClick={(e) => e.preventDefault()}
-                  className="w-9 h-9 rounded-xl grid place-items-center border border-line text-dim hover:text-acc hover:border-acc/50 transition-colors"
+                  className="w-10 h-10 rounded-xl grid place-items-center border border-line text-dim hover:text-acc hover:border-acc/50 transition-colors"
                 >
                   <s.icon size={17} />
                 </a>
@@ -136,13 +136,13 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="ایمیل تو"
-                    className="field !ps-10 !py-2.5 text-sm"
+                    className="field ps-10! py-2.5! text-sm"
                   />
                 </div>
                 <button
                   type="submit"
                   aria-label="عضویت"
-                  className="btn-acc !px-3.5 !py-2.5"
+                  className="btn-acc px-3.5! py-2.5!"
                 >
                   <IconSend size={17} />
                 </button>

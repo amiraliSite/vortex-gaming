@@ -58,7 +58,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
           <TypeIcon size={16} />
         </div>
         {/* hover overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-95">
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 translate-y-2 opacity-95">
           <div className="flex items-center justify-between gap-2">
             <span className="font-en font-bold text-white text-sm tracking-wider">
               {p.title}
@@ -79,11 +79,13 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
       </Link>
 
       {/* body */}
-      <div className="p-4 flex flex-col gap-3 flex-1">
+      <div className="p-3.5 sm:p-4 flex flex-col gap-2.5 sm:gap-3 flex-1">
         <div className="flex items-center justify-between">
-          <h3 className="font-extrabold text-[0.95rem] truncate">{p.titleFa}</h3>
+          <h3 className="font-extrabold text-[0.85rem] sm:text-[0.95rem] truncate">
+            {p.titleFa}
+          </h3>
         </div>
-        <p className="text-dim text-xs leading-6 line-clamp-2 flex-1">
+        <p className="text-dim text-[0.7rem] sm:text-xs leading-5 sm:leading-6 line-clamp-2 flex-1">
           {p.short}
         </p>
         <div className="flex items-center justify-between gap-2">
@@ -96,7 +98,7 @@ export function ProductCard({ p, index = 0 }: { p: Product; index?: number }) {
               setTimeout(() => setAdded(false), 1400);
             }}
             aria-label="افزودن به سبد"
-            className={`w-10 h-10 rounded-xl grid place-items-center transition-all ${
+            className={`w-11 h-11 sm:w-10 sm:h-10 rounded-xl grid place-items-center transition-all shrink-0 ${
               inCart
                 ? "bg-acc/15 text-acc border border-acc/40"
                 : "bg-card2 text-dim hover:text-acc hover:border-acc/40 border border-line"

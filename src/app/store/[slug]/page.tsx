@@ -44,7 +44,7 @@ export default async function ProductPage({
     <>
       <ProductView slug={p.slug} />
       {related.length > 0 && (
-        <section className="section !pt-4">
+        <section className="section pt-4!">
           <div className="wrap px-5">
             <SectionTitle
               kicker="پیشنهاد ورتکس"

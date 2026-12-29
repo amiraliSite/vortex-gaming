@@ -45,7 +45,7 @@ export function CartDrawer() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label="بستن"
-                className="w-9 h-9 rounded-lg grid place-items-center text-dim hover:text-ink hover:bg-card2"
+                className="w-10 h-10 rounded-xl grid place-items-center text-dim hover:text-ink hover:bg-card2"
               >
                 <IconX />
               </button>
@@ -111,7 +111,7 @@ export function CartDrawer() {
                               <button
                                 onClick={() => setQty(it.slug, it.qty + 1)}
                                 aria-label="افزایش"
-                                className="w-7 h-7 grid place-items-center text-dim hover:text-acc"
+                                className="w-8 h-8 grid place-items-center text-dim hover:text-acc"
                               >
                                 <IconPlus size={14} />
                               </button>
@@ -125,7 +125,7 @@ export function CartDrawer() {
                                     : remove(it.slug)
                                 }
                                 aria-label="کاهش"
-                                className="w-7 h-7 grid place-items-center text-dim hover:text-acc"
+                                className="w-8 h-8 grid place-items-center text-dim hover:text-acc"
                               >
                                 <IconMinus size={14} />
                               </button>
@@ -144,7 +144,7 @@ export function CartDrawer() {
                 </div>
 
                 {/* footer */}
-                <div className="p-5 border-t border-line bg-card/50">
+                <div className="p-5 border-t border-line bg-card/50 pb-safe">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-dim text-sm">جمع کل</span>
                     <span className="font-extrabold text-xl">

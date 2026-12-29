@@ -102,8 +102,14 @@ export default function Home() {
           alt="استادیوم esports ورتکس"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/45 to-bg" />
-        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_40%,transparent,rgba(6,7,13,0.72))]" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, var(--hero-scrim-top), var(--hero-scrim-mid), var(--hero-scrim-bottom))",
+          }}
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_40%,transparent,var(--hero-scrim-bottom))]" />
 
         {/* floating orbs */}
         <div className="anim-orb absolute w-72 h-72 rounded-full bg-acc/15 blur-[100px] top-[12%] start-[6%] pointer-events-none" />
@@ -123,7 +129,7 @@ export default function Home() {
                 className="w-20 h-20 rounded-2xl object-cover"
               />
               <div className="min-w-0">
-                <div className="chip chip-acc !text-[0.62rem] mb-1">
+                <div className="chip chip-acc text-[0.62rem]! mb-1">
                   <IconFlame size={12} /> داغ‌ترین اکسسوری
                 </div>
                 <div className="font-extrabold text-sm">
@@ -136,7 +142,7 @@ export default function Home() {
             </div>
             <Link
               href="/store/xbox-controller"
-              className="btn-ghost w-full mt-3 !py-2 !text-xs"
+              className="btn-ghost w-full mt-3 py-2! text-xs!"
             >
               مشاهدهٔ محصول <IconArrowLeft size={14} />
             </Link>
@@ -144,39 +150,45 @@ export default function Home() {
         </div>
 
         {/* content */}
-        <div className="wrap relative z-10 pt-28 pb-24 px-5">
+        <div className="wrap relative z-10 pt-28 pb-28 px-5 md:pb-24">
           <Reveal>
-            <div className="chip chip-acc !text-xs !py-1.5 !px-4 mb-6">
+            <div className="chip chip-acc text-xs! py-1.5! px-4! mb-5 md:mb-6">
               <IconRocket size={14} />
               استودیوی بازی‌سازی ایرانی + فروشگاه رسمی
             </div>
           </Reveal>
           <Reveal delay={90}>
-            <h1 className="text-[2.6rem] leading-[1.15] sm:text-6xl md:text-7xl font-extrabold max-w-3xl">
+            <h1 className="text-[2.35rem] leading-[1.18] sm:text-6xl md:text-7xl font-extrabold max-w-3xl">
               دنیای بعدی‌ات،
               <br />
               <span className="grad-text">همین‌جا شروع می‌شود</span>
             </h1>
           </Reveal>
           <Reveal delay={180}>
-            <p className="mt-6 text-dim text-base md:text-lg leading-8 md:leading-9 max-w-xl">
+            <p className="mt-5 md:mt-6 text-dim text-[0.95rem] md:text-lg leading-7 md:leading-9 max-w-xl">
               ورتکس گیمینگ ۹ عنوان بزرگ برای Xbox Series X|S و PC ساخته است —
               از ماجرای «سایهٔ تهران» تا درفت شبانهٔ «افقِ نئون». همین حالا وارد
               فروشگاه شو، بازی یا کنسولت را انتخاب کن و وارد ورتکس شو.
             </p>
           </Reveal>
           <Reveal delay={270}>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/store" className="btn-acc !px-8 !py-3.5 text-base">
+            <div className="mt-7 md:mt-9 grid sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
+              <Link
+                href="/store"
+                className="btn-acc px-8! py-3.5! text-base w-full sm:w-auto"
+              >
                 ورود به فروشگاه <IconArrowLeft size={19} />
               </Link>
-              <a href="#featured" className="btn-ghost !px-8 !py-3.5 text-base">
+              <a
+                href="#featured"
+                className="btn-ghost px-8! py-3.5! text-base w-full sm:w-auto"
+              >
                 <IconPlay size={17} /> تماشای عنوان‌ها
               </a>
             </div>
           </Reveal>
           <Reveal delay={360}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-dim">
+            <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[0.8rem] md:text-sm text-dim">
               <span className="flex items-center gap-2">
                 <IconShield size={16} className="text-acc" /> ضمانت اصالت کالا
               </span>
@@ -194,7 +206,7 @@ export default function Home() {
         <a
           href="#featured"
           aria-label="ادامه"
-          className="absolute bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-10 text-dim hover:text-acc transition-colors"
+          className="absolute bottom-8 md:bottom-6 left-1/2 -translate-x-1/2 z-10 text-dim hover:text-acc transition-colors"
         >
           <div className="anim-float flex flex-col items-center gap-1">
             <span className="text-[0.65rem] tracking-widest">اسکرول کن</span>
@@ -241,7 +253,7 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
-          <div className="mt-10 grid gap-6 grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 md:mt-10 grid gap-5 sm:gap-6 grid-cols-2 lg:grid-cols-4">
             {featured.map((p, i) => (
               <Reveal key={p.slug} delay={i * 90}>
                 <ProductCard p={p} index={i} />
@@ -252,7 +264,7 @@ export default function Home() {
       </section>
 
       {/* ================= GENRES ================= */}
-      <section className="section !pt-0">
+      <section className="section pt-0!">
         <div className="wrap">
           <SectionTitle
             kicker="ژانرها"
@@ -353,7 +365,7 @@ export default function Home() {
       </section>
 
       {/* ================= STATS ================= */}
-      <section className="section !py-16 border-y border-line bg-bg2/60">
+      <section className="section py-16! border-y border-line bg-bg2/60">
         <div className="wrap grid grid-cols-2 lg:grid-cols-4 gap-10">
           <Reveal>
             <StatCounter to={12} suffix="M+" label="بازیکن فعال در جهان" />
@@ -396,7 +408,7 @@ export default function Home() {
       </section>
 
       {/* ================= QUOTES ================= */}
-      <section className="section !pt-0">
+      <section className="section pt-0!">
         <div className="wrap">
           <SectionTitle kicker="جامعهٔ ورتکس" title="گیمرها چه می‌گویند" center />
           <div className="mt-12 grid md:grid-cols-3 gap-6">
@@ -430,7 +442,7 @@ export default function Home() {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="section !pt-0">
+      <section className="section pt-0!">
         <div className="wrap">
           <Reveal>
             <div className="relative overflow-hidden rounded-[2rem] border border-line p-10 md:p-16 text-center">
@@ -438,7 +450,7 @@ export default function Home() {
               <div className="anim-orb absolute w-72 h-72 rounded-full bg-acc/20 blur-[110px] -top-20 -start-10" />
               <div className="anim-orb absolute w-72 h-72 rounded-full bg-acc/15 blur-[110px] -bottom-24 -end-10" style={{ animationDelay: "-5s" }} />
               <div className="relative">
-                <div className="chip chip-acc mx-auto !text-xs">
+                <div className="chip chip-acc mx-auto text-xs!">
                   <IconFlame size={13} /> پیش‌خرید MECHA STORM باز شد
                 </div>
                 <h2 className="mt-5 text-3xl md:text-5xl font-extrabold leading-tight">
@@ -449,10 +461,10 @@ export default function Home() {
                   بده و ۱۰٪ ارزان‌تر بازی کن.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  <Link href="/store" className="btn-acc !px-8 !py-3.5">
+                  <Link href="/store" className="btn-acc px-8! py-3.5!">
                     شروع خرید <IconArrowLeft size={18} />
                   </Link>
-                  <Link href="/login" className="btn-ghost !px-8 !py-3.5">
+                  <Link href="/login" className="btn-ghost px-8! py-3.5!">
                     ساخت حساب کاربری
                   </Link>
                 </div>

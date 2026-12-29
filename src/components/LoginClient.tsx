@@ -101,7 +101,7 @@ export function LoginClient() {
       </div>
 
       {/* ==== form side ==== */}
-      <div className="relative z-10 w-full md:w-[54%] px-5 py-28 md:py-20">
+      <div className="relative z-10 w-full md:w-[54%] px-4 sm:px-5 pt-24 pb-16 md:py-20">
         <div className="max-w-md mx-auto md:mx-14 lg:mx-20">
           {!justLoggedIn ? (
             <>
@@ -188,7 +188,7 @@ export function LoginClient() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="مثلاً: امیرعلی محمدی"
-                        className="field !ps-11"
+                        className="field ps-11!"
                         autoComplete="name"
                       />
                     </div>
@@ -208,7 +208,7 @@ export function LoginClient() {
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       placeholder="مثلاً: amirali_gamer"
-                      className="field !ps-11"
+                      className="field ps-11!"
                       autoComplete="username"
                       dir="ltr"
                     />
@@ -229,7 +229,7 @@ export function LoginClient() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="field !ps-11 !pe-11"
+                      className="field ps-11! pe-11!"
                       autoComplete={
                         mode === "login" ? "current-password" : "new-password"
                       }
@@ -271,7 +271,7 @@ export function LoginClient() {
                   </div>
                 )}
 
-                <button type="submit" disabled={loading} className="btn-acc w-full !py-3.5">
+                <button type="submit" disabled={loading} className="btn-acc w-full py-3.5!">
                   {loading ? (
                     <>
                       <span className="w-5 h-5 rounded-full border-2 border-accink/40 border-t-accink animate-spin" />

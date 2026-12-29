@@ -69,7 +69,7 @@ export function StoreClient() {
   const showGenres = tab === "all" || tab === "game";
 
   return (
-    <div className="wrap pt-28 pb-20 px-5">
+    <div className="wrap pt-24 md:pt-28 pb-20 px-4 sm:px-5">
       {/* header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -77,10 +77,10 @@ export function StoreClient() {
             <span className="h-px w-8 bg-acc" />
             <span className="text-acc text-sm font-bold">فروشگاه ورتکس</span>
           </div>
-          <h1 className="mt-3 text-3xl md:text-[2.6rem] font-extrabold">
+          <h1 className="mt-3 text-[1.7rem] sm:text-3xl md:text-[2.6rem] font-extrabold leading-snug">
             هر چیزی که برای <span className="grad-text">گیم</span> لازم داری
           </h1>
-          <p className="mt-3 text-dim leading-8 max-w-xl">
+          <p className="mt-3 text-dim text-sm md:text-base leading-7 md:leading-8 max-w-xl">
             {toFa(products.length)} محصول رسمی — بازی‌های انحصاری ورتکس، کنسول‌های
             Xbox Series و اکسسوری‌های حرفه‌ای، همه با ضمانت اصالت.
           </p>
@@ -95,7 +95,7 @@ export function StoreClient() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جستجو در بازی‌ها و محصولات..."
-            className="field !ps-12 !pe-10"
+            className="field ps-12! pe-10!"
           />
           {query && (
             <button
@@ -109,27 +109,29 @@ export function StoreClient() {
         </div>
       </div>
 
-      {/* tabs */}
-      <div className="mt-9 flex flex-wrap items-center gap-2">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => setTab(t.key)}
-            className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all border ${
-              tab === t.key
-                ? "bg-acc text-accink border-transparent shadow-lg"
-                : "border-line text-dim hover:text-ink hover:border-acc/40 bg-card2/60"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-        <div className="ms-auto flex items-center gap-2">
-          <span className="text-xs text-dim hidden sm:block">مرتب‌سازی:</span>
+      {/* tabs + sort */}
+      <div className="mt-7 md:mt-9 flex flex-wrap items-center gap-2">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap md:overflow-visible">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              onClick={() => setTab(t.key)}
+              className={`px-5 py-3 md:py-2.5 rounded-xl text-sm font-bold transition-all border shrink-0 whitespace-nowrap ${
+                tab === t.key
+                  ? "bg-acc text-accink border-transparent shadow-lg"
+                  : "border-line text-dim hover:text-ink hover:border-acc/40 bg-card2/60"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="w-full md:w-auto md:ms-auto flex items-center gap-2 mt-1 md:mt-0">
+          <span className="text-xs text-dim hidden sm:block shrink-0">مرتب‌سازی:</span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="field !py-2.5 !w-auto text-sm bg-card2 border-line"
+            className="field py-3 md:py-2.5 flex-1 md:flex-none text-sm bg-card2 border-line"
           >
             {sorts.map((s) => (
               <option key={s.key} value={s.key} className="bg-card text-ink">
@@ -142,10 +144,10 @@ export function StoreClient() {
 
       {/* genres */}
       {showGenres && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
           <button
             onClick={() => setGenre("")}
-            className={`chip !py-1.5 !px-4 cursor-pointer transition-colors ${
+            className={`chip py-2! px-4! cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
               genre === "" ? "chip-acc" : "hover:text-ink"
             }`}
           >
@@ -155,7 +157,7 @@ export function StoreClient() {
             <button
               key={g}
               onClick={() => setGenre(genre === g ? "" : g)}
-              className={`chip !py-1.5 !px-4 cursor-pointer transition-colors ${
+              className={`chip py-2! px-4! cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
                 genre === g ? "chip-acc" : "hover:text-ink"
               }`}
             >
@@ -166,13 +168,13 @@ export function StoreClient() {
       )}
 
       {/* result count */}
-      <div className="mt-6 text-sm text-dim">
+      <div className="mt-5 text-sm text-dim">
         {toFa(list.length)} محصول {genre && <>در ژانر «{genre}»</>} پیدا شد
       </div>
 
       {/* grid */}
       {list.length ? (
-        <div className="mt-6 grid gap-6 grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid gap-5 sm:gap-6 grid-cols-2 lg:grid-cols-4">
           {list.map((p, i) => (
             <ProductCard key={p.slug} p={p} index={i} />
           ))}

@@ -109,10 +109,10 @@ export function Price({
         </span>
       )}
       <span
-        className={`font-extrabold ${big ? "text-2xl md:text-3xl" : "text-lg"}`}
+        className={`font-extrabold ${big ? "text-2xl md:text-3xl" : "text-[0.95rem] sm:text-lg"}`}
       >
         {toFa(value)}
-        <span className="text-dim font-medium text-xs md:text-sm mr-1">
+        <span className="text-dim font-medium text-[0.65rem] sm:text-xs md:text-sm mr-1">
           تومان
         </span>
       </span>

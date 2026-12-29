@@ -106,7 +106,7 @@ export function Navbar() {
           </nav>
 
           {/* actions */}
-          <div className="flex items-center gap-1.5 md:gap-2" ref={popRef}>
+          <div className="flex items-center gap-1 md:gap-2" ref={popRef}>
             {/* accent palette */}
             <div className="relative">
               <button
@@ -115,27 +115,23 @@ export function Navbar() {
                   setUserOpen(false);
                 }}
                 aria-label="انتخاب رنگ تم"
-                className="w-10 h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
+                className="w-11 h-11 md:w-10 md:h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
               >
                 <IconPalette />
               </button>
               {paletteOpen && (
-                <div className="anim-pop absolute top-12 end-0 glass rounded-2xl p-3 w-56 shadow-2xl">
-                  <div className="text-xs font-bold text-dim mb-2 px-1">
-                    رنگِ(theme) نئونِ تو
+                <div className="anim-pop rounded-2xl p-3.5 shadow-2xl border border-line bg-card2/95 backdrop-blur-xl fixed inset-x-3 top-[4.5rem] z-[80] md:absolute md:inset-x-auto md:top-12 md:end-0 md:w-60 md:p-3">
+                  <div className="text-xs font-bold text-dim mb-2.5 px-1">
+                    رنگ نئونِ تو را انتخاب کن
                   </div>
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="grid grid-cols-5 gap-2.5 md:gap-2">
                     {ACCENTS.map((a) => (
                       <button
                         key={a.key}
                         onClick={() => setAccent(a.key)}
                         title={a.label}
                         aria-label={a.label}
-                        className={`aspect-square rounded-full transition-transform hover:scale-110 ${
-                          accent === a.key
-                            ? "ring-2 ring-offset-2 ring-offset-transparent scale-110"
-                            : ""
-                        }`}
+                        className="aspect-square rounded-full transition-transform hover:scale-110 active:scale-95 min-h-11 md:min-h-0"
                         style={{
                           background: `linear-gradient(135deg, ${a.color}, ${a.color}88)`,
                           boxShadow: `0 4px 14px ${a.color}66`,
@@ -149,7 +145,7 @@ export function Navbar() {
                       />
                     ))}
                   </div>
-                  <div className="text-[0.68rem] text-dim mt-2.5 leading-5 px-1">
+                  <div className="text-[0.68rem] text-dim mt-3 leading-5 px-1">
                     {ACCENTS.find((a) => a.key === accent)?.label} فعال است
                   </div>
                 </div>
@@ -160,7 +156,7 @@ export function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label="حالت روز و شب"
-              className="w-10 h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
+              className="w-11 h-11 md:w-10 md:h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
             >
               {theme === "dark" ? <IconSun /> : <IconMoon />}
             </button>
@@ -169,11 +165,11 @@ export function Navbar() {
             <button
               onClick={() => setOpen(true)}
               aria-label="سبد خرید"
-              className="relative w-10 h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
+              className="relative w-11 h-11 md:w-10 md:h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
             >
               <IconBag />
               {cartMounted && count > 0 && (
-                <span className="absolute -top-1 -end-1 min-w-5 h-5 px-1 rounded-full bg-acc text-accink text-[0.68rem] font-extrabold grid place-items-center anim-pop">
+                <span className="absolute -top-0.5 -end-0.5 min-w-5 h-5 px-1 rounded-full bg-acc text-accink text-[0.68rem] font-extrabold grid place-items-center anim-pop">
                   {count.toLocaleString("fa-IR")}
                 </span>
               )}
@@ -219,7 +215,7 @@ export function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="hidden sm:inline-flex btn-acc !py-2 !px-4 text-sm"
+                className="hidden sm:inline-flex btn-acc py-2! px-4! text-sm"
               >
                 <IconUser size={17} /> ورود / ثبت‌نام
               </Link>
@@ -229,7 +225,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="منو"
-              className="md:hidden w-10 h-10 rounded-xl grid place-items-center text-dim hover:text-acc hover:bg-card2 transition-colors"
+              className="md:hidden w-11 h-11 rounded-xl grid place-items-center text-ink hover:text-acc hover:bg-card2 transition-colors"
             >
               <IconMenu />
             </button>
@@ -244,7 +240,7 @@ export function Navbar() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm anim-fade"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="slide-from-right absolute inset-y-0 start-0 w-[82%] max-w-xs bg-bg2 border-e border-line flex flex-col">
+          <div className="slide-from-right absolute inset-y-0 start-0 w-[86%] max-w-xs bg-bg2 border-e border-line flex flex-col pb-safe">
             <div className="flex items-center justify-between p-4 border-b border-line">
               <div className="flex items-center gap-2">
                 <Logo size={32} />
@@ -253,7 +249,7 @@ export function Navbar() {
               <button
                 onClick={() => setMobileOpen(false)}
                 aria-label="بستن"
-                className="w-9 h-9 rounded-lg grid place-items-center text-dim hover:text-ink hover:bg-card2"
+                className="w-11 h-11 rounded-xl grid place-items-center text-dim hover:text-ink hover:bg-card2"
               >
                 <IconX />
               </button>
@@ -266,7 +262,7 @@ export function Navbar() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    className={`px-4 py-3 rounded-xl font-bold text-lg ${
+                    className={`px-4 py-3.5 rounded-xl font-bold text-base ${
                       active
                         ? "text-acc bg-acc/10"
                         : "text-ink hover:bg-card2"
@@ -276,20 +272,53 @@ export function Navbar() {
                   </Link>
                 );
               })}
-              <Link
-                href="/login"
-                className="mt-2 btn-acc w-full !py-3"
-                onClick={() => setMobileOpen(false)}
-              >
-                <IconUser size={18} /> ورود / ثبت‌نام
-              </Link>
+              {authMounted && user ? (
+                <div className="mt-2 flex items-center gap-3 card p-3.5">
+                  <span className="w-10 h-10 rounded-xl bg-acc text-accink grid place-items-center font-extrabold shrink-0">
+                    {user.name.trim().charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm truncate">{user.name}</div>
+                    <div className="text-[0.7rem] text-dim">وارد حساب شده‌ای</div>
+                  </div>
+                  <button
+                    onClick={() => logout()}
+                    aria-label="خروج از حساب"
+                    className="ms-auto text-dim hover:text-red-400 transition-colors shrink-0"
+                  >
+                    <IconLogout size={19} />
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  href="/login"
+                  className="mt-2 btn-acc w-full py-3.5!"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <IconUser size={18} /> ورود / ثبت‌نام
+                </Link>
+              )}
+
+              {/* community stats to fill the drawer */}
+              <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                {[
+                  ["۱۲M+", "بازیکن"],
+                  ["۹", "عنوان"],
+                  ["۱۵۰+", "کشور"],
+                ].map(([v, l]) => (
+                  <div key={l} className="card py-3 px-1">
+                    <div className="font-en font-extrabold text-sm grad-text">{v}</div>
+                    <div className="text-[0.62rem] text-dim mt-1">{l}</div>
+                  </div>
+                ))}
+              </div>
             </nav>
             <div className="mt-auto p-4 border-t border-line">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between min-h-11">
                 <span className="text-sm text-dim font-semibold">حالت نمایش</span>
                 <button
                   onClick={toggleTheme}
-                  className="flex items-center gap-2 text-sm font-bold text-acc"
+                  className="flex items-center gap-2 text-sm font-bold text-acc py-2 px-3 -m-2"
                 >
                   {theme === "dark" ? (
                     <>
@@ -302,15 +331,16 @@ export function Navbar() {
                   )}
                 </button>
               </div>
-              <div className="flex items-center justify-between mt-4">
+              <div className="flex items-center justify-between mt-4 min-h-11">
                 <span className="text-sm text-dim font-semibold">رنگ نئون</span>
-                <div className="flex gap-1.5">
+                <div className="flex gap-2">
                   {ACCENTS.map((a) => (
                     <button
                       key={a.key}
                       onClick={() => setAccent(a.key)}
                       aria-label={a.label}
-                      className={`w-6 h-6 rounded-full transition-transform hover:scale-110 ${
+                      title={a.label}
+                      className={`w-8 h-8 rounded-full transition-transform hover:scale-110 active:scale-95 ${
                         accent === a.key ? "scale-110" : "opacity-70"
                       }`}
                       style={{ background: a.color }}
