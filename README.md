@@ -21,7 +21,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-a06bff?style=flat-square)](LICENSE)
-[![Deploy](https://img.shields.io/badge/Deploy-GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)](.github/workflows/deploy.yml)
+[![Deploy](https://img.shields.io/badge/Hosted_on-GitHub_Pages-2088FF?style=flat-square&logo=githubpages&logoColor=white)](https://amiraliste.github.io/vortex-gaming/)
 [![Made in Tehran](https://img.shields.io/badge/Made_in-Tehran-ff4d6d?style=flat-square)](#)
 [![Author](https://img.shields.io/badge/Author-Amir_Ali_Mohammadi-ff9f2e?style=flat-square)](#%D9%86%D9%88%DB%8C%D8%B3%D9%86%D8%AF%D9%87)
 
@@ -122,16 +122,25 @@ vortex-gaming/
 │       ├── contexts.tsx          # Theme + Auth + Cart (React Context)
 │       └── img.ts                # هلپر basePath برای GitHub Pages
 ├── public/img/                   # تصاویر WebP بهینه
-└── .github/workflows/deploy.yml  # استقرار خودکار روی GitHub Pages
+├── docs/                         # اسکرین‌شات‌ها + نمونهٔ ورک‌فلوی Actions
+└── LICENSE                       # لایسنس MIT
 ```
 
 ## استقرار (Deployment)
 
-سایت به‌صورت کاملاً استاتیک (`output: export`) بیلد می‌شود و از طریق **GitHub Actions** روی GitHub Pages منتشر می‌شود:
+سایت به‌صورت کاملاً استاتیک (`output: export`) بیلد می‌شود و روی **GitHub Pages** منتشر شده است:
 
-1. هر push روی شاخهٔ `main`، ورک‌فلو `deploy.yml` را اجرا می‌کند.
-2. ورک‌فلو با `NEXT_PUBLIC_BASE_PATH=/vortex-gaming` بیلد می‌گیرد و خروجی `out/` را روی Pages منتشر می‌کند.
-3. آدرس نهایی: **https://amiraliste.github.io/vortex-gaming/**
+1. شاخهٔ `main` حاوی سورس‌کد کامل پروژه است.
+2. خروجی نهایی بیلد (پوشهٔ `out/`) روی شاخهٔ `gh-pages` قرار دارد و GitHub Pages از همان سرو می‌کند.
+3. برای بیلد محلی با basePath مربوط به Pages:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/vortex-gaming npm run build
+```
+
+4. آدرس نهایی: **https://amiraliste.github.io/vortex-gaming/**
+
+**ارتقا به استقرار خودکار:** اگر می‌خواهی هر push روی `main` به‌صورت خودکار منتشر شود، فایل `docs/github-actions/deploy.yml.example` را به `.github/workflows/deploy.yml` منتقل کن و در تنظیمات Pages گزینهٔ Source را روی **GitHub Actions** بگذار.
 
 ---
 
